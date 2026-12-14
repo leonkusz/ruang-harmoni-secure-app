@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Ajukan Kontribusi — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><span class="eyebrow">IDE BAIK DARI MASYARAKAT</span><h1>Ajukan kontribusi</h1><p>Ceritakan ide kegiatan atau aksi positif yang ingin kamu lakukan.</p></div>
+<div class="form-card narrow-card">{% if error %}<div class="notice error">{{ error }}</div>{% endif %}<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Judul pengajuan<input type="text" name="title" required minlength="4" maxlength="200" placeholder="Contoh: Kerja Bakti Membersihkan Sungai"></label><label>Kategori<select name="category_id" required><option value="">Pilih kategori</option>{% for category in categories %}<option value="{{ category.id }}">{{ category.name }}</option>{% endfor %}</select></label><label>Deskripsi<textarea name="description" rows="7" required minlength="10" placeholder="Jelaskan tujuan, rencana, dan manfaat kegiatan..."></textarea></label><div class="form-hint">Pengajuan akan diperiksa Admin sebelum ditampilkan kepada publik.</div><button class="btn btn-primary" type="submit">Kirim pengajuan</button></form></div>
+{% endblock %}

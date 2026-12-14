@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Pusat Edukasi — Ruang Harmoni{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">PUSAT EDUKASI</span>
+  <h1>Pengetahuan untuk hidup lebih harmonis</h1>
+  <p>Artikel seputar lingkungan, budaya, dan toleransi.</p>
+</section>
+
+<form method="get" action="/articles" class="filter-bar">
+  <input type="search" name="q" value="{{ q or '' }}" placeholder="Cari artikel berdasarkan judul atau topik..." aria-label="Cari artikel">
+  <select name="category" aria-label="Filter kategori">
+    <option value="">Semua kategori</option>
+    {% for category in categories %}
+      <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">Cari</button>
+  {% if q or selected_category %}
+    <a class="btn btn-outline" href="/articles">Reset</a>
+  {% endif %}
+</form>
+
+<div class="card-grid article-grid">
+  {% for article in articles %}
+    <article class="content-card">
+      <div class="card-topline">
+        <span class="category-pill">{{ categories|selectattr('id','equalto',article.category_id)|map(attribute='name')|first }}</span>
+        <span class="card-date">{{ article.published_at.strftime('%d %b %Y') if article.published_at else '' }}</span>
+      </div>
+      <h3><a href="/articles/{{ article.slug }}">{{ article.title }}</a></h3>
+      <p>{{ article.excerpt }}</p>
+      <a class="text-link" href="/articles/{{ article.slug }}">Baca selengkapnya →</a>
+    </article>
+  {% else %}
+    <div class="empty-state">
+      <p>Tidak ada artikel yang cocok dengan pencarian.</p>
+      <small>Coba gunakan kata kunci pencarian yang lain atau pilih Semua Kategori.</small>
+      {% if q or selected_category %}
+        <a class="btn btn-outline btn-small" href="/articles">Tampilkan Semua Artikel</a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

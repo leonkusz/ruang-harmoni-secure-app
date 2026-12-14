@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Detail Pengajuan — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/member/submissions">Pengajuan saya</a><span>/</span><span>Detail</span></div>
+<div class="detail-layout"><article class="detail-main"><span class="category-pill">{{ category.name if category else 'Kontribusi' }}</span><h1>{{ submission.title }}</h1><p class="article-meta">Diajukan {{ submission.created_at.strftime('%d %B %Y %H:%M') }}</p><div class="article-body"><p>{{ submission.description }}</p></div></article><aside class="detail-aside"><h3>Status pengajuan</h3><span class="status-pill status-{{ submission.status|lower }}">{{ submission.status }}</span>{% if submission.admin_note %}<h4>Catatan Admin</h4><p>{{ submission.admin_note }}</p>{% endif %}{% if submission.reviewed_at %}<small>Diperiksa {{ submission.reviewed_at.strftime('%d %B %Y %H:%M') }}</small>{% endif %}</aside></div>
+{% endblock %}

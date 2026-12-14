@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Kontribusi Masyarakat — Ruang Harmoni{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">CERITA MASYARAKAT</span>
+  <h1>Ide baik yang tumbuh bersama</h1>
+  <p>Kontribusi yang telah ditinjau dan disetujui oleh pengelola Ruang Harmoni.</p>
+</section>
+
+<div class="card-grid article-grid">
+  {% for item, category in rows %}
+    <article class="content-card">
+      <div class="card-topline">
+        <span class="category-pill">{{ category.name if category else 'Kontribusi' }}</span>
+        <span class="card-date">{{ item.created_at.strftime('%d %b %Y') }}</span>
+      </div>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+      <span class="text-link">Kontribusi masyarakat telah disetujui ✓</span>
+    </article>
+  {% else %}
+    <div class="empty-state">
+      <p>Belum ada kontribusi yang dipublikasikan.</p>
+      <small>Kirimkan ide, program, atau kegiatan kamu melalui akun Member untuk memulai dampak baik.</small>
+      <a class="btn btn-primary btn-small" href="{% if current_user and current_user.role == 'member' %}/member/submissions/new{% else %}/login{% endif %}">Mulai Berkontribusi</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

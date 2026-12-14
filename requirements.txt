@@ -1,0 +1,12 @@
+# Runtime aplikasi. Untuk instalasi terverifikasi, ikuti bagian A03 di security/OWASP_TOP10_2025_TEST_PLAN_ID.md
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+SQLAlchemy>=2.0,<3.0
+psycopg[binary]>=3.2,<4.0
+jinja2>=3.1,<4.0
+python-multipart>=0.0.9,<1.0
+python-dotenv>=1.0,<2.0
+argon2-cffi>=23,<26
+bleach>=6.2,<7.0
+pytest>=8.0,<9.0
+httpx>=0.27,<1.0

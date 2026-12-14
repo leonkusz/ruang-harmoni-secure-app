@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Terjadi Kesalahan — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="error-page"><span class="error-code">{{ status_code or 500 }}</span><h1>Oops, ada kendala.</h1><p>{{ message or 'Permintaan tidak dapat diproses.' }}</p><a class="btn btn-primary" href="/">Kembali ke beranda</a></div>
+{% endblock %}

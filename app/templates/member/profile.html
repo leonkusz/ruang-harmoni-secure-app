@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Profil Saya — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><span class="eyebrow">PENGATURAN AKUN</span><h1>Profil saya</h1><p>Perbarui informasi dasar akun kamu.</p></div>
+<div class="form-card narrow-card">{% if error %}<div class="notice error">{{ error }}</div>{% endif %}<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Nama lengkap<input type="text" name="name" value="{{ profile.name }}" required minlength="2" maxlength="100"></label><label>Email<input type="email" value="{{ profile.email }}" disabled><small>Email tidak dapat diubah pada versi tugas ini.</small></label><label>Role<input type="text" value="{{ profile.role }}" disabled><small>Role ditetapkan oleh sistem.</small></label><button class="btn btn-primary" type="submit">Simpan perubahan</button></form></div>
+{% endblock %}

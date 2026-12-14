@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Kelola Artikel — Ruang Harmoni{% endblock %}
+{% block content %}
+<section class="dashboard-heading"><div><span class="eyebrow">MANAJEMEN KONTEN</span><h1>Kelola artikel</h1><p>Atur informasi edukasi untuk masyarakat.</p></div><a class="btn btn-primary" href="/admin/articles/new">+ Tambah artikel</a></section>
+<div class="table-card"><table><thead><tr><th>Judul</th><th>Kategori ID</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody>{% for article in articles %}<tr><td><strong>{{ article.title }}</strong><small class="table-sub">/{{ article.slug }}</small></td><td>{{ article.category_id }}</td><td><span class="status-pill status-{{ article.status|lower }}">{{ article.status }}</span></td><td>{{ article.created_at.strftime('%d %b %Y') }}</td><td class="actions-cell"><a class="text-link" href="/admin/articles/{{ article.id }}/edit">Edit</a><form method="post" action="/admin/articles/{{ article.id }}/delete" class="inline-form" data-confirm="Hapus artikel ini?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link-danger" type="submit">Hapus</button></form></td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Belum ada artikel.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

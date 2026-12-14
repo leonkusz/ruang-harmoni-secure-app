@@ -1,0 +1,94 @@
+# RUANG HARMONI — PETUNJUK CEPAT
+
+## 1. Persiapan
+
+Ekstrak ZIP repository atau clone repository GitHub, kemudian buka PowerShell pada folder `ruang_harmoni`.
+
+Persyaratan:
+- Windows 10/11
+- Python 3.11 atau 3.12
+- Browser modern
+
+## 2. Instalasi Dependency
+
+Buat virtual environment dan instal dependency:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## 3. Membuat Konfigurasi Lokal
+
+Salin file template menjadi konfigurasi lokal:
+
+```powershell
+Copy-Item .env.vulnerable.example .env.vulnerable
+Copy-Item .env.patched.example .env.patched
+```
+
+Project secara default menggunakan SQLite dengan database terpisah untuk masing-masing mode. Tidak diperlukan instalasi Docker atau PostgreSQL untuk percobaan lokal.
+
+## 4. Menjalankan Aplikasi
+
+Buka dua terminal PowerShell pada folder proyek.
+
+**Terminal 1 — Non-Patched**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python scripts\run_app.py vulnerable
+```
+
+Buka aplikasi melalui:
+
+http://127.0.0.1:8001
+
+**Terminal 2 — Patched**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python scripts\run_app.py patched
+```
+
+Buka aplikasi melalui:
+
+http://127.0.0.1:8002
+
+Hentikan masing-masing server dengan `CTRL+C`.
+
+## 5. Akun Demo
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@ruangharmoni.local | Admin123!Lab |
+| Member | member@ruangharmoni.local | Member123!Lab |
+
+Gunakan akun demo tersebut untuk mencoba fitur aplikasi.
+
+## 6. Pengujian Otomatis
+
+Aktifkan virtual environment, kemudian jalankan:
+
+```powershell
+pytest -q
+```
+
+Test suite menggunakan database SQLite sementara dan menargetkan lingkungan Patched.
+
+## PENTING
+
+- Non-Patched sengaja memiliki kelemahan keamanan untuk keperluan pembelajaran dan pengujian.
+- Jalankan versi Non-Patched hanya pada komputer sendiri melalui `127.0.0.1`.
+- Jangan mengekspos port, melakukan port forwarding, atau menerapkan versi Non-Patched pada jaringan publik.
+- Gunakan data dummy dan jangan memasukkan informasi pribadi.
+- File `.env.patched` dan `.env.vulnerable` merupakan konfigurasi lokal dan tidak disertakan dalam repository.
+- Jangan mengunggah secret key, kredensial, atau database lokal ke repository publik.
+
+Panduan lengkap instalasi, konfigurasi PostgreSQL alternatif, fitur aplikasi, reset database, dan prosedur pengujian OWASP Top 10:2025 tersedia pada `README.md`.
+
+Test plan pengujian keamanan tersedia pada:
+
+`security/OWASP_TOP10_2025_TEST_PLAN_ID.md`

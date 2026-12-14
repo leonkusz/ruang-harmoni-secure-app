@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/articles">Pusat Edukasi</a><span>/</span><span>{{ category.name if category else 'Artikel' }}</span></div>
+<article class="article-detail"><span class="category-pill">{{ category.name if category else 'Edukasi' }}</span><h1>{{ article.title }}</h1><p class="article-meta">Dipublikasikan {{ article.published_at.strftime('%d %B %Y') if article.published_at else 'oleh Ruang Harmoni' }}</p><p class="article-lead">{{ article.excerpt }}</p><div class="article-body">{{ article_content }}</div><a class="text-link" href="/articles">← Kembali ke artikel</a></article>
+{% endblock %}

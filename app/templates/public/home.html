@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Ruang Harmoni — Bersama Mewujudkan Kehidupan Harmonis{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">PORTAL BELAJAR BERSAMA</span>
+    <h1>Belajar menjaga alam, budaya, dan <em>keberagaman.</em></h1>
+    <p>Temukan pengetahuan, kegiatan, dan ruang kontribusi untuk menjaga lingkungan, merawat budaya, serta membangun toleransi dalam kehidupan sehari-hari.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="/events">Lihat Agenda</a><a class="btn btn-outline" href="/articles">Mulai Belajar</a></div>
+    <div class="hero-proof"><span class="proof-dot"></span> Gratis dan terbuka untuk pelajar, masyarakat, dan komunitas</div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Kegiatan komunitas Ruang Harmoni"></div>
+</section>
+<div class="info-strip"><div><strong>Pusat Edukasi</strong><span>Artikel belajar tentang lingkungan, budaya, dan toleransi</span></div><div><strong>Agenda Kegiatan</strong><span>Ikuti pelatihan, diskusi, dan aksi komunitas</span></div><div><strong>Cerita Masyarakat</strong><span>Baca dan bagikan praktik baik dari sekitar kita</span></div></div>
+<section class="pillar-section">
+  <div class="section-heading"><div><span class="eyebrow">TIGA TOPIK BELAJAR</span><h2>Pilih topik yang ingin dipelajari</h2></div><p>Informasi dan kegiatan yang mendorong masyarakat untuk saling peduli dan berpartisipasi.</p></div>
+  <div class="pillar-grid">
+    <a class="pillar-card pillar-green" href="/articles?category=lingkungan"><span class="pillar-number">01</span><h3>Lingkungan</h3><p>Merawat alam dan membangun kebiasaan hidup yang lebih berkelanjutan.</p><span class="text-link">Mulai belajar →</span></a>
+    <a class="pillar-card pillar-gold" href="/articles?category=budaya"><span class="pillar-number">02</span><h3>Budaya</h3><p>Mengenal kearifan lokal dan menjaga warisan budaya tetap hidup.</p><span class="text-link">Mulai belajar →</span></a>
+    <a class="pillar-card pillar-blue" href="/articles?category=toleransi"><span class="pillar-number">03</span><h3>Toleransi</h3><p>Menghargai perbedaan dan membangun ruang sosial yang inklusif.</p><span class="text-link">Mulai belajar →</span></a>
+  </div>
+</section>
+<section class="content-section">
+  <div class="section-heading"><div><span class="eyebrow">MATERI BELAJAR</span><h2>Materi edukasi terbaru</h2></div><a class="text-link" href="/articles">Lihat semua artikel →</a></div>
+  <div class="card-grid">
+    {% for article in articles %}
+      <article class="content-card"><div class="card-topline"><span class="category-pill">{{ categories|selectattr('id','equalto',article.category_id)|map(attribute='name')|first }}</span><span class="card-date">{{ article.published_at.strftime('%d %b %Y') if article.published_at else 'Artikel' }}</span></div><h3><a href="/articles/{{ article.slug }}">{{ article.title }}</a></h3><p>{{ article.excerpt }}</p><a class="text-link" href="/articles/{{ article.slug }}">Baca materi →</a></article>
+    {% else %}<p class="empty-state">Belum ada artikel.</p>{% endfor %}
+  </div>
+</section>
+<section class="content-section events-preview">
+  <div class="section-heading"><div><span class="eyebrow">IKUT BERKONTRIBUSI</span><h2>Agenda kegiatan</h2></div><a class="text-link" href="/events">Lihat semua agenda →</a></div>
+  <div class="event-list">
+    {% for event in events %}
+      <a class="event-row" href="/events/{{ event.id }}"><div class="event-date"><strong>{{ event.start_at.strftime('%d') }}</strong><span>{{ event.start_at.strftime('%b') }}</span></div><div class="event-info"><h3>{{ event.title }}</h3><p>Lokasi: {{ event.location }}</p></div><span class="event-arrow">→</span></a>
+    {% else %}<p class="empty-state">Belum ada agenda yang dipublikasikan.</p>{% endfor %}
+  </div>
+</section>
+<section class="cta-band"><div><span class="eyebrow eyebrow-light">PUNYA IDE KEGIATAN?</span><h2>Perubahan baik tumbuh dari kontribusi bersama.</h2><p>Kirimkan ide kegiatan yang bermanfaat bagi lingkungan dan masyarakat.</p></div><a class="btn btn-light" href="{% if current_user and current_user.role == 'member' %}/member/submissions/new{% else %}/register{% endif %}">Mulai Berkontribusi →</a></section>
+{% endblock %}

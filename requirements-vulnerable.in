@@ -1,0 +1,12 @@
+# Baseline A03 Non-Patched: dependency tidak dipatok ke versi tertentu.
+# File ini hanya untuk menunjukkan risiko build yang tidak reproducible.
+# Jalankan pip-audit sebelum instalasi; jangan menambahkan package tak dikenal.
+fastapi
+uvicorn[standard]
+SQLAlchemy
+psycopg[binary]
+jinja2
+python-multipart
+python-dotenv
+argon2-cffi
+bleach

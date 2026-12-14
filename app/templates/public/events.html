@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Agenda Kegiatan — Ruang Harmoni{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">AGENDA MASYARAKAT</span>
+  <h1>Temukan kegiatan untuk diikuti</h1>
+  <p>Berpartisipasi langsung dalam kegiatan lingkungan, budaya, dan toleransi.</p>
+</section>
+
+<form method="get" class="filter-bar">
+  <select name="category" aria-label="Filter kategori">
+    <option value="">Semua kategori</option>
+    {% for category in categories %}
+      <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary" type="submit">Filter agenda</button>
+  {% if selected_category %}
+    <a class="btn btn-outline" href="/events">Reset</a>
+  {% endif %}
+</form>
+
+<div class="event-list event-list-large">
+  {% for event in events %}
+    <a class="event-row" href="/events/{{ event.id }}">
+      <div class="event-date">
+        <strong>{{ event.start_at.strftime('%d') }}</strong>
+        <span>{{ event.start_at.strftime('%b') }}</span>
+      </div>
+      <div class="event-info">
+        <span class="category-pill">{{ categories|selectattr('id','equalto',event.category_id)|map(attribute='name')|first }}</span>
+        <h3>{{ event.title }}</h3>
+        <p>Lokasi: {{ event.location }} · Kuota {{ event.capacity }} peserta</p>
+      </div>
+      <span class="event-arrow">→</span>
+    </a>
+  {% else %}
+    <div class="empty-state">
+      <p>Belum ada agenda yang tersedia.</p>
+      {% if selected_category %}
+        <small>Tidak ada kegiatan untuk kategori ini saat ini.</small>
+        <a class="btn btn-outline btn-small" href="/events">Lihat Semua Kategori</a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

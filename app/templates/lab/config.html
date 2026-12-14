@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Informasi Lab — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><span class="eyebrow">LAB SECURITY</span><h1>Informasi konfigurasi aplikasi</h1><p>Ringkasan konfigurasi versi yang sedang dijalankan.</p></div>
+<div class="table-card"><table><tbody><tr><th>Mode aplikasi</th><td><span class="status-pill status-{{ config_info.mode }}">{{ config_info.mode|capitalize }}</span></td></tr><tr><th>Debug mode</th><td>{{ 'Aktif' if config_info.debug else 'Nonaktif' }}</td></tr><tr><th>Cookie Secure</th><td>{{ config_info.cookie_secure }}</td></tr><tr><th>Cookie SameSite</th><td>{{ config_info.cookie_samesite }}</td></tr><tr><th>Security headers</th><td>{{ 'Aktif' if config_info.security_headers else 'Belum diterapkan pada mode lab' }}</td></tr><tr><th>Rate limiting login</th><td>{{ 'Aktif' if config_info.login_rate_limit else 'Tidak aktif pada mode lab' }}</td></tr><tr><th>Audit logging</th><td>{{ 'Aktif' if config_info.audit_logging else 'Tidak aktif pada mode lab' }}</td></tr></tbody></table></div>
+<div class="notice info top-gap">Halaman ini hanya untuk membantu pengujian di localhost. Mode Patched tetap merupakan baseline pembelajaran, bukan sertifikasi keamanan atau jaminan bebas vulnerability.</div>
+{% endblock %}

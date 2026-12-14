@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Riwayat Pendaftaran — Ruang Harmoni{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><span class="eyebrow">AKTIVITAS SAYA</span><h1>Riwayat pendaftaran</h1><p>Daftar kegiatan yang pernah kamu ikuti.</p></div>
+<div class="table-card"><table><thead><tr><th>Kegiatan ID</th><th>Tanggal daftar</th><th>Status</th></tr></thead><tbody>{% for reg, event in items %}<tr><td>{% if event %}<a href="/events/{{ event.id }}">{{ event.title }}</a>{% else %}Kegiatan #{{ reg.event_id }}{% endif %}</td><td>{{ reg.registered_at.strftime('%d %B %Y %H:%M') }}</td><td><span class="status-pill status-{{ reg.status|lower }}">{{ reg.status }}</span></td></tr>{% else %}<tr><td colspan="3" class="empty-cell">Belum ada pendaftaran.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

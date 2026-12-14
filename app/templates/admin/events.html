@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Kelola Agenda — Ruang Harmoni{% endblock %}
+{% block content %}
+<section class="dashboard-heading"><div><span class="eyebrow">MANAJEMEN KEGIATAN</span><h1>Kelola agenda</h1><p>Buat kegiatan sosial dan atur pendaftarannya.</p></div><a class="btn btn-primary" href="/admin/events/new">+ Tambah agenda</a></section>
+<div class="table-card"><table><thead><tr><th>Nama kegiatan</th><th>Mulai</th><th>Kapasitas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{% for event in events %}<tr><td><strong>{{ event.title }}</strong><small class="table-sub">{{ event.location }}</small></td><td>{{ event.start_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ event.capacity }}</td><td><span class="status-pill status-{{ event.status|lower }}">{{ event.status }}</span></td><td class="actions-cell"><a class="text-link" href="/admin/events/{{ event.id }}/edit">Edit</a><form method="post" action="/admin/events/{{ event.id }}/delete" class="inline-form" data-confirm="Batalkan/hapus agenda ini?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link-danger" type="submit">Hapus</button></form></td></tr>{% else %}<tr><td colspan="5" class="empty-cell">Belum ada agenda.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

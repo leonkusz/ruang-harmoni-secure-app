@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruang Harmoni — edukasi, budaya, lingkungan, dan toleransi.">
+  <title>{% block title %}Ruang Harmoni{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}?v=2">
+  <script defer src="{{ url_for('static', path='/js/app.js') }}?v=2"></script>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span>Portal edukasi lingkungan, budaya, dan toleransi</span><a href="/articles">Pusat Edukasi</a></div></div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="/"><span class="brand-mark">RH</span><span>Ruang<span class="brand-accent">Harmoni</span><small>Portal Edukasi Masyarakat</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Buka navigasi" data-nav-toggle>☰</button>
+    <nav class="main-nav" data-nav>
+      <a href="/">Beranda</a>
+      <a href="/articles">Edukasi</a>
+      <a href="/events">Agenda</a>
+      <a href="/contributions">Cerita Masyarakat</a>
+      {% if current_user and current_user.role == 'member' %}
+        <a href="/member">Dashboard</a>
+        <a href="/member/submissions">Kontribusi</a>
+      {% elif current_user and current_user.role == 'admin' %}
+        <a href="/admin">Dashboard Admin</a>
+      {% endif %}
+    </nav>
+    <div class="nav-actions">
+      {% if current_user %}
+        <span class="user-chip">{{ current_user.name }} · {{ current_user.role|capitalize }}</span>
+        <form method="post" action="/logout" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="btn btn-ghost btn-small" type="submit">Keluar</button>
+        </form>
+      {% else %}
+        <a class="btn btn-ghost btn-small" href="/login">Masuk</a>
+        <a class="btn btn-primary btn-small" href="/register">Daftar</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="page-shell">
+  {% if request.query_params.get('updated') %}<div class="notice success">Perubahan berhasil disimpan.</div>{% endif %}
+  {% if request.query_params.get('account_created') %}<div class="notice success">Akun berhasil dibuat. Silakan masuk.</div>{% endif %}
+  {% if request.query_params.get('submitted') %}<div class="notice success">Pengajuan berhasil dikirim.</div>{% endif %}
+  {% if request.query_params.get('registered') == '1' %}<div class="notice success">Pendaftaran kegiatan berhasil.</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong>Ruang Harmoni</strong><p>Ruang bersama untuk belajar, peduli, dan berkontribusi.</p></div>
+    <div class="footer-links"><a href="/articles">Pusat Edukasi</a><a href="/events">Agenda</a><a href="/health">Status aplikasi</a></div>
+    <small>Proyek pembelajaran keamanan aplikasi web · ASTA CITA Prioritas 8</small>
+  </div>
+</footer>
+</body>
+</html>

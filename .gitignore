@@ -1,0 +1,32 @@
+﻿# Environment dan secret lokal
+.env
+.env.*
+!.env.example
+!.env.patched.example
+!.env.vulnerable.example
+
+# Database lokal
+*.db
+*.sqlite
+*.sqlite3
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Cache dan testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Log
+*.log
+
+# Bukti pengujian lokal
+security/evidence/
+
+# SBOM yang akan disertakan
+*.sbom.json
+!security/ruang-harmoni.sbom.json
